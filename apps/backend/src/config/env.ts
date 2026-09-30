@@ -17,6 +17,7 @@ const envSchema = z.object({
   ELASTICSEARCH_URL: z.string().url(),
   ELASTICSEARCH_USERNAME: z.string().optional(),
   ELASTICSEARCH_PASSWORD: z.string().optional(),
+  ELASTICSEARCH_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(10000),
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),
   GOOGLE_CALLBACK_URL: optionalUrl,
@@ -30,6 +31,7 @@ const envSchema = z.object({
   WORKER_CONCURRENCY: z.coerce.number().int().positive().default(5),
   MIN_EMAIL_DELAY_MS: z.coerce.number().int().nonnegative().default(1000),
   MAX_EMAILS_PER_HOUR_PER_SENDER: z.coerce.number().int().positive().default(100),
+  EMAIL_MAX_ATTEMPTS: z.coerce.number().int().positive().default(3),
   SESSION_SECRET: z.string().min(16),
   JWT_SECRET: z.string().min(16)
 });
@@ -47,9 +49,9 @@ export const config = {
   frontendUrl: env.FRONTEND_URL,
   database: { url: env.DATABASE_URL },
   redis: { host: env.REDIS_HOST, port: env.REDIS_PORT, password: env.REDIS_PASSWORD || undefined },
-  elasticsearch: { node: env.ELASTICSEARCH_URL, username: env.ELASTICSEARCH_USERNAME || undefined, password: env.ELASTICSEARCH_PASSWORD || undefined },
+  elasticsearch: { node: env.ELASTICSEARCH_URL, username: env.ELASTICSEARCH_USERNAME || undefined, password: env.ELASTICSEARCH_PASSWORD || undefined, requestTimeoutMs: env.ELASTICSEARCH_REQUEST_TIMEOUT_MS },
   worker: { concurrency: env.WORKER_CONCURRENCY },
-  email: { minDelayMs: env.MIN_EMAIL_DELAY_MS, maxPerHourPerSender: env.MAX_EMAILS_PER_HOUR_PER_SENDER },
+  email: { minDelayMs: env.MIN_EMAIL_DELAY_MS, maxPerHourPerSender: env.MAX_EMAILS_PER_HOUR_PER_SENDER, maxAttempts: env.EMAIL_MAX_ATTEMPTS },
   oauth: {
     google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, callbackUrl: env.GOOGLE_CALLBACK_URL || undefined },
     slack: { clientId: env.SLACK_CLIENT_ID, clientSecret: env.SLACK_CLIENT_SECRET, redirectUri: env.SLACK_REDIRECT_URI || undefined }
