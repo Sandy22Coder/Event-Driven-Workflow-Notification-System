@@ -1,0 +1,10 @@
+"use client";
+import { Search, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { EmailDetails } from "../../../components/email-details";
+import { EmailTable } from "../../../components/email-table";
+import { Button } from "../../../components/ui/button";
+import { Input } from "../../../components/ui/form-controls";
+import { api } from "../../../lib/api-client";
+import type { EmailJob, EmailPage, Sender } from "../../../types/api";
+export default function SentPage() { const [data, setData] = useState<EmailPage | null>(null); const [senders, setSenders] = useState<Sender[]>([]); const [page, setPage] = useState(1); const [search, setSearch] = useState(""); const [selected, setSelected] = useState<EmailJob | null>(null); const load = useCallback(() => { Promise.all([api.sentEmails(page), api.senders()]).then(([emails, items]) => { setData(emails); setSenders(items); }); }, [page]); useEffect(() => { load(); }, [load]); const items = data?.items.filter((job) => !search || job.recipient.toLowerCase().includes(search.toLowerCase()) || job.subject.toLowerCase().includes(search.toLowerCase())) ?? []; return <div className="space-y-6"><div><p className="eyebrow">Delivery history</p><h1 className="display-font mt-3 text-4xl text-slate-950">Sent emails</h1><p className="mt-3 text-sm text-slate-600">Completed delivery records and failed attempts.</p></div><div className="quiet-panel flex gap-3 rounded-md p-3"><div className="relative flex-1"><Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><Input value={search} onChange={(event) => setSearch(event.target.value)} className="pl-9" placeholder="Filter current page" /></div>{search ? <Button variant="ghost" size="icon" onClick={() => setSearch("")} aria-label="Clear search"><X size={17} /></Button> : null}</div><EmailTable items={items} senders={senders} empty="No sent or failed email jobs match this filter." page={page} total={data?.pagination.total ?? 0} onPage={setPage} onOpen={setSelected} showSentAt /><EmailDetails job={selected} onClose={() => setSelected(null)} /></div>; }

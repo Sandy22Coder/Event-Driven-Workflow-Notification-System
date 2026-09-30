@@ -1,1 +1,11 @@
-export type HealthResponse = { status: "ok" | "degraded"; services: Record<string, "ok" | "unavailable"> };
+export type User = { id: string; name: string; email: string; avatarUrl: string | null };
+export type Sender = { id: string; name: string; email: string; hourlyLimit: number; isActive: boolean };
+export type SenderHealth = Sender & { usage: number; remainingCapacity: number; nextResetAt: string };
+export type Campaign = { id: string; name: string; subject: string; body: string; startTime: string | null; delayMs: number; hourlyLimit: number; senderId: string; createdAt: string };
+export type EmailStatus = "QUEUED" | "DELAYED" | "RATE_LIMITED" | "PROCESSING" | "SENT" | "FAILED";
+export type EmailJob = { id: string; campaignId: string; senderId: string; recipient: string; subject: string; body: string; status: EmailStatus; scheduledAt: string; sentAt: string | null; attempts: number; error: string | null; messageId: string | null; bullJobId: string | null };
+export type EmailPage = { items: EmailJob[]; pagination: { page: number; pageSize: number; total: number } };
+export type LeadParseResult = { totalRows: number; validEmails: string[]; duplicates: number; invalid: number; preview: string[] };
+export type QueueStats = { queue: string; counts: Record<"waiting" | "delayed" | "active" | "completed" | "failed", number> };
+export type SlackIntegration = { id: string; teamId: string; teamName: string; channelId: string | null; channelName: string | null; createdAt: string };
+export type EmailDetail = EmailJob & { queueEvents: Array<{ id: string; event: string; createdAt: string; details: unknown }> };
