@@ -1,0 +1,21 @@
+{
+  "name": "reachinbox-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace=@reachinbox/frontend",
+    "dev:backend": "npm run dev --workspace=@reachinbox/backend",
+    "dev:worker": "npm run dev:worker --workspace=@reachinbox/backend",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:generate": "npm run prisma:generate --workspace=@reachinbox/backend",
+    "db:migrate": "npm run prisma:migrate --workspace=@reachinbox/backend",
+    "db:studio": "npm run prisma:studio --workspace=@reachinbox/backend",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "smoke": "npm run smoke --workspace=@reachinbox/backend"
+  }
+}
